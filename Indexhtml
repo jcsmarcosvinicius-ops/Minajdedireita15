@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo do Código Secreto</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #1a1a1a, #000);
+    color: white;
+    margin: 0;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#trueBtn {
+    background: green;
+    color: white;
+}
+
+#falseBtn {
+    background: red;
+    color: white;
+}
+
+#gameOver {
+    color: red;
+    font-size: 35px;
+}
+
+#win {
+    color: lime;
+    font-size: 35px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎮 Jogo do Código Secreto</h1>
+
+    <p id="pergunta">Carregando...</p>
+
+    <button id="trueBtn" onclick="responder(true)">Verdadeiro</button>
+    <button id="falseBtn" onclick="responder(false)">Falso</button>
+
+    <h2>Pontos: <span id="pontos">0</span></h2>
+
+</div>
+
+<script>
+let perguntas = [
+    { texto: "O céu é azul", resposta: true },
+    { texto: "2 + 2 = 5", resposta: false },
+    { texto: "O Brasil fica na América do Sul", resposta: true },
+    { texto: "O fogo é frio", resposta: false },
+    { texto: "A água molha", resposta: true },
+    { texto: "O sol gira em torno da Terra", resposta: false },
+    { texto: "Cachorros miam", resposta: false }
+];
+
+let pontos = 0;
+let atual = 0;
+
+function carregarPergunta() {
+    document.getElementById("pergunta").innerText = perguntas
